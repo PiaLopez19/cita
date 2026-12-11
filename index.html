@@ -1,0 +1,260 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>¿Aceptas una cita?</title>
+    <style>
+      :root {
+        --tinta: #12384a;
+        --azul: #23749a;
+        --celeste: #e5f5f7;
+        --verde: #159a88;
+        --verde-oscuro: #087062;
+        --blanco: #fffefd;
+        --sombra: rgba(15, 69, 82, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        min-height: 100vh;
+        margin: 0;
+        padding: 24px;
+        overflow: hidden;
+        background:
+          radial-gradient(circle at 10% 15%, rgba(255, 255, 255, 0.72) 0 7%, transparent 7.3%),
+          radial-gradient(circle at 88% 84%, rgba(255, 255, 255, 0.5) 0 10%, transparent 10.3%),
+          linear-gradient(135deg, #c9ebef, #b7e2d5);
+        font-family: "Trebuchet MS", "Segoe UI", sans-serif;
+        text-align: center;
+      }
+
+      .invitation {
+        position: relative;
+        width: min(100%, 510px);
+        padding: 36px 34px 40px;
+        overflow: hidden;
+        border: 1px solid rgba(255, 255, 255, 0.85);
+        border-radius: 32px;
+        background: rgba(255, 254, 253, 0.88);
+        box-shadow: 0 24px 65px var(--sombra), inset 0 1px rgba(255, 255, 255, 0.9);
+      }
+
+      .invitation::before,
+      .invitation::after {
+        position: absolute;
+        z-index: 0;
+        width: 140px;
+        height: 140px;
+        border-radius: 50%;
+        background: #d9f2e8;
+        content: "";
+      }
+
+      .invitation::before {
+        top: -75px;
+        left: -55px;
+      }
+
+      .invitation::after {
+        right: -70px;
+        bottom: -85px;
+        background: #d8eef4;
+      }
+
+      .content {
+        position: relative;
+        z-index: 1;
+      }
+
+      .eyebrow {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
+        margin: 0 0 16px;
+        color: var(--verde-oscuro);
+        font-size: 0.75rem;
+        font-weight: 800;
+        letter-spacing: 0.14em;
+        text-transform: uppercase;
+      }
+
+      .eyebrow::before,
+      .eyebrow::after {
+        width: 22px;
+        height: 1px;
+        background: currentColor;
+        content: "";
+      }
+
+      .gif-container img {
+        display: block;
+        width: min(100%, 220px);
+        aspect-ratio: 1;
+        margin: 0 auto 24px;
+        border: 7px solid var(--blanco);
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 12px 28px rgba(22, 112, 98, 0.2);
+      }
+
+      h1 {
+        max-width: 410px;
+        margin: 0 auto 26px;
+        color: var(--tinta);
+        font-size: clamp(2rem, 6vw, 2.8rem);
+        line-height: 1.08;
+        letter-spacing: -0.045em;
+      }
+
+      .buttons {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        justify-content: center;
+        align-items: center;
+      }
+
+      button {
+        min-width: 130px;
+        padding: 14px 23px;
+        border: 1px solid transparent;
+        border-radius: 14px;
+        font: inherit;
+        font-size: 1rem;
+        font-weight: 800;
+        border: none;
+        cursor: pointer;
+        transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+      }
+
+      button:focus-visible {
+        outline: 3px solid rgba(35, 116, 154, 0.4);
+        outline-offset: 3px;
+      }
+
+      #yesBtn {
+        background: var(--verde);
+        color: var(--blanco);
+        box-shadow: 0 8px 17px rgba(21, 154, 136, 0.28);
+      }
+
+      #yesBtn:hover,
+      #yesBtn:focus-visible {
+        background: var(--verde-oscuro);
+        transform: translateY(-3px);
+        box-shadow: 0 12px 22px rgba(21, 154, 136, 0.34);
+      }
+
+      #noBtn {
+        border-color: #c2e1e5;
+        background: #eff9fa;
+        color: var(--azul);
+        position: relative;
+      }
+
+      #message {
+        display: none;
+        padding: 20px 18px 4px;
+        border-top: 1px solid #d6eceb;
+        color: var(--tinta);
+        animation: appear 0.45s ease-out;
+      }
+
+      #message h2 {
+        margin: 0 0 17px;
+        color: var(--verde-oscuro);
+        font-size: 1.55rem;
+      }
+
+      #message p {
+      text-align: center;
+        margin: 10px 0;
+        font-size: 1rem;
+        line-height: 1.45;
+      }
+
+      #message strong {
+        color: var(--azul);
+      }
+
+      @keyframes appear {
+        from { opacity: 0; transform: translateY(12px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+
+      @media (max-width: 480px) {
+        body { padding: 16px; }
+        .invitation { padding: 30px 22px 32px; border-radius: 25px; }
+        .gif-container img { width: 175px; margin-bottom: 20px; }
+        h1 { margin-bottom: 23px; }
+        .buttons { flex-direction: column; }
+        button { width: 100%; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="invitation">
+      <div class="content">
+        <p class="eyebrow">Plan de fin de año</p>
+
+        <div class="gif-container">
+          <img
+            id="mainGif"
+            src="https://i.pinimg.com/736x/34/c1/b9/34c1b9b28082241bd76fb7a1202aef64.jpg"
+            alt="Osito tierno"
+          />
+        </div>
+
+        <h1 id="question">Estás invitado a despedir nuestro año</h1>
+
+        <div class="buttons" id="btnGroup">
+          <button id="yesBtn">Si</button>
+          <button id="noBtn">No, soy un pt</button>
+        </div>
+
+        <section id="message" aria-live="polite">
+          <h2>¡Plan confirmado!</h2>
+          <p><strong>Cuándo:</strong> domingo 13 de diciembre</p>
+          <p><strong>Horario:</strong> cuando nos despertemos xd</p>
+          <p><strong>Lugar:</strong> sorpresa jiji</p>
+        </section>
+      </div>
+    </main>
+
+    <script>
+      const yesBtn = document.getElementById("yesBtn");
+      const noBtn = document.getElementById("noBtn");
+      const question = document.getElementById("question");
+      const btnGroup = document.getElementById("btnGroup");
+      const message = document.getElementById("message");
+      const mainGif = document.getElementById("mainGif");
+
+      // Acción al presionar Sí
+      yesBtn.addEventListener("click", () => {
+        question.style.display = "none";
+        btnGroup.style.display = "none";
+        message.style.display = "block";
+        mainGif.src = "https://i.pinimg.com/736x/eb/66/49/eb6649730083a911e7dac5d600aec3ad.jpg";
+      });
+
+      // Mover el botón No al pasar el mouse o tocarlo en el celular
+      function moveButton() {
+        const x = Math.random() * (window.innerWidth - noBtn.offsetWidth);
+        const y = Math.random() * (window.innerHeight - noBtn.offsetHeight);
+        noBtn.style.position = "fixed";
+        noBtn.style.left = `${x}px`;
+        noBtn.style.top = `${y}px`;
+      }
+
+      noBtn.addEventListener("mouseover", moveButton);
+      noBtn.addEventListener("touchstart", moveButton);
+    </script>
+  </body>
+</html>
